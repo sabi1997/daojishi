@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>节假日倒计时</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('http://photonjmaz.photo.store.qq.com/psc?/V13JGglr2uFIax/TmEUgtj9EK6.7V8ajmQrEELjJ4EzazLhhd4mbm*XBWz82e7gZRzVjlDXXlfxAnGUSyj1LUa4hAiV8byQTj1Gcvf00iOxcFBwogN8OQIA9wI!/b&bo=OAQ4BDgEOAQBByA!&rf=viewer_4');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: mirror 4s ease-in-out infinite;
+        }
+        @keyframes mirror {
+            0% {
+                transform: scaleX(1);
+            }
+            50% {
+                transform: scaleX(-1);
+            }
+            100% {
+                transform: scaleX(1);
+            }
+        }
+        .container {
+            max-width: 800px;
+            padding: 40px;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 10px;
+            backdrop-filter: blur(0px);
+            text-align: center;
+        }
+        h1 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+        .countdowns {
+            text-align: left;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        .countdown-item {
+            margin: 15px 0;
+            font-size: 20px;
+        }
+        .time {
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        /* 响应式设计 */
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 30px;
+                margin: 20px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            .countdown-item {
+                font-size: 18px;
+            }
+        }
+        @media screen and (max-width: 480px) {
+            .container {
+                padding: 20px;
+                margin: 15px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .countdown-item {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-image"></div>
+    <div class="container">
+        <h1>节假日倒计时</h1>
+        <div class="countdowns">
+            <div class="countdown-item">距离2026清明节还有<span class="time" id="qingming"></span></div>
+            <div class="countdown-item">距离2026劳动节还有<span class="time" id="labor-day"></span></div>
+            <div class="countdown-item">距离2026端午节还有<span class="time" id="dragon-boat"></span></div>
+            <div class="countdown-item">距离2026中秋节还有<span class="time" id="mid-autumn"></span></div>
+            <div class="countdown-item">距离2026国庆节还有<span class="time" id="national-day"></span></div>
+            <div class="countdown-item">距离2027元旦还有<span class="time" id="new-year"></span></div>
+            <div class="countdown-item">距离2027翔哥解冻还有<span class="time" id="spring-festival"></span></div>
+        </div>
+    </div>
+    <script>
+        // 节假日日期
+        const holidays = {
+            qingming: new Date('2026-04-04T00:00:00'), // 2026年清明节是4月4日
+            laborDay: new Date('2026-05-01T00:00:00'),
+            dragonBoat: new Date('2026-06-25T00:00:00'), // 2026年端午节是6月25日
+            midAutumn: new Date('2026-09-27T00:00:00'), // 2026年中秋节是9月27日
+            nationalDay: new Date('2026-10-01T00:00:00'),
+            newYear: new Date('2027-01-01T00:00:00'),
+            springFestival: new Date('2027-02-17T00:00:00') // 2027年春节是2月17日
+        };
+
+        // 计算倒计时函数
+        function calculateCountdown(targetDate) {
+            const now = new Date();
+            const diff = targetDate - now;
+            
+            if (diff <= 0) {
+                return '已过';
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            return `${days}天 ${hours}时 ${minutes}分 ${seconds}秒`;
+        }
+
+        // 更新所有倒计时
+        function updateCountdowns() {
+            document.getElementById('qingming').textContent = calculateCountdown(holidays.qingming);
+            document.getElementById('labor-day').textContent = calculateCountdown(holidays.laborDay);
+            document.getElementById('dragon-boat').textContent = calculateCountdown(holidays.dragonBoat);
+            document.getElementById('mid-autumn').textContent = calculateCountdown(holidays.midAutumn);
+            document.getElementById('national-day').textContent = calculateCountdown(holidays.nationalDay);
+            document.getElementById('new-year').textContent = calculateCountdown(holidays.newYear);
+            document.getElementById('spring-festival').textContent = calculateCountdown(holidays.springFestival);
+        }
+
+        // 初始更新
+        updateCountdowns();
+        
+        // 每秒更新一次
+        setInterval(updateCountdowns, 1000);
+    </script>
+</body>
+</html>
